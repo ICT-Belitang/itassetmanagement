@@ -54,17 +54,27 @@ berlaku saat token sesi diperbarui, paling lama sekitar satu menit.
 ## Membuka di ponsel
 
 ```powershell
-pnpm lan
+pnpm online
 ```
 
-Ponsel di WiFi yang sama memindai QR yang muncul di terminal, atau mengetik alamatnya (port 3200).
-Semua orang di WiFi itu bisa membuka halaman masuk selama perintah ini berjalan. Datanya sama
-dengan `pnpm dev`. Setelah mengubah kode, hentikan lalu jalankan lagi.
+Aplikasi terbuka di https://itasset.berasraja.my.id lewat Cloudflare Tunnel `itasset`, selama
+perintah ini berjalan di PC ini. Data tetap di PC ini. Halaman masuknya bisa dibuka siapa saja di
+internet, isinya hanya oleh akun yang dibuat admin. Setelah mengubah kode, hentikan lalu jalankan
+lagi.
 
-| Alamat               | Buka dan pakai | Pindai dengan kamera | Pasang sebagai aplikasi   |
-| -------------------- | -------------- | -------------------- | ------------------------- |
-| `http://` lewat WiFi | Ya             | Tidak, ketik kodenya | Hanya pintasan ke browser |
-| `https://`           | Ya             | Ya                   | Ya, menu Lainnya > Pasang |
+Di Android: buka alamat itu di Chrome, masuk, lalu **Lainnya > Pasang di ponsel ini** (atau menu
+Chrome > **Instal aplikasi**).
+
+Tanpa internet publik, `pnpm lan` membuka aplikasi hanya untuk ponsel di WiFi yang sama.
+
+Memasang tunnel di PC lain: `cloudflared tunnel login` (pilih `berasraja.my.id`), hapus tunnel lama
+di dashboard Cloudflare, `cloudflared tunnel create itasset`, lalu
+`cloudflared tunnel route dns --overwrite-dns itasset itasset.berasraja.my.id`.
+
+| Alamat                | Buka dan pakai | Pindai dengan kamera | Pasang sebagai aplikasi   |
+| --------------------- | -------------- | -------------------- | ------------------------- |
+| `pnpm lan` (http)     | Ya             | Tidak, ketik kodenya | Hanya pintasan ke browser |
+| `pnpm online` (https) | Ya             | Ya                   | Ya, menu Lainnya > Pasang |
 
 Batas itu dari browser ponsel, bukan dari aplikasi. Aplikasi yang terpasang tetap butuh jaringan ke
 PC ini: data tidak disimpan di ponsel.
