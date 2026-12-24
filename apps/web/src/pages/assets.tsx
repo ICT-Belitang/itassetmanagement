@@ -2,6 +2,7 @@ import { ASSET_STATUS, assetStatusLabel, conditionLabel, eventTypeLabel } from '
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
 import { useGet, useSend } from '../api';
+import { config } from '../config';
 import { code, day, rupiah, time } from '../format';
 import type { Asset, AssetRow, Employee } from '../types';
 import {
@@ -30,8 +31,7 @@ import {
 import { EmployeeField, PlaceFields, useMaster } from './fields';
 
 const PAGE = 50;
-export const publicUrl =
-  (import.meta.env.VITE_PUBLIC_URL as string | undefined) || window.location.origin;
+export const publicUrl = config.publicUrl ?? window.location.origin;
 
 export function AssetsPage() {
   const [params, setParams] = useSearchParams();

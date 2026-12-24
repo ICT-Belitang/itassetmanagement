@@ -19,6 +19,8 @@ const EnvSchema = z.object({
         .filter(Boolean),
     )
     .pipe(z.array(z.url()).min(1)),
+  /** Alamat yang dicetak di label QR. Kosong: alamat yang sedang dibuka di browser. */
+  PUBLIC_URL: blank(z.url({ protocol: /^https?$/ })),
   DATABASE_URL: z.url({ protocol: /^postgres(ql)?$/ }),
   CLERK_PUBLISHABLE_KEY: blank(z.string().regex(/^pk_(test|live)_/)),
   CLERK_SECRET_KEY: blank(z.string().regex(/^sk_(test|live)_/)),

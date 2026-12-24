@@ -1,0 +1,64 @@
+# Paket server aplikasi aset. Berdiri sendiri: boleh satu server dengan aplikasi lain
+# (Turus) tanpa berbagi container, jaringan, atau database. Tidak membuka port apa pun.
+# Image dibuat GitHub Actions; di server tidak ada yang dibangun. Lihat README.md.
+
+name: itasset
+
+x-common: &common
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: 10m
+      max-file: '5'
+
+services:
+  db:
+    <<: *common
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: itam
+      POSTGRES_DB: itam
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?isi POSTGRES_PASSWORD di .env}
+    volumes:
+      # Image PostgreSQL 18 menyimpan data di /var/lib/postgresql/18/docker
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U itam -d itam']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # Batas supaya masalah di sini tidak mengganggu aplikasi lain di server yang sama.
+    mem_limit: 512m
+    cpus: 0.5
+
+  app:
+    <<: *common
+    image: ${IMAGE_REPO:-ghcr.io/ict-belitang/itasset}:${IMAGE_TAG:?isi IMAGE_TAG di .env (deploy.sh yang mengisinya)}
+    environment:
+      DATABASE_URL: postgres://itam:${POSTGRES_PASSWORD}@db:5432/itam
+      PUBLIC_URL: https://${SITE_DOMAIN:?isi SITE_DOMAIN di .env}
+      WEB_ORIGINS: https://${SITE_DOMAIN}
+      CLERK_PUBLISHABLE_KEY: ${CLERK_PUBLISHABLE_KEY:?isi CLERK_PUBLISHABLE_KEY di .env}
+      CLERK_SECRET_KEY: ${CLERK_SECRET_KEY:?isi CLERK_SECRET_KEY di .env}
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 384m
+    cpus: 0.5
+
+  cloudflared:
+    <<: *common
+    # Cloudflare mendukung satu rilis selama setahun: naikkan versinya berkala.
+    image: cloudflare/cloudflared:2026.12.0
+    command: tunnel --no-autoupdate run --url http://app:3000
+    environment:
+      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?isi TUNNEL_TOKEN di .env}
+    depends_on:
+      app:
+        condition: service_healthy
+    mem_limit: 128m
+    cpus: 0.25
+
+volumes:
+  pgdata:

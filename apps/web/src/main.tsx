@@ -5,6 +5,7 @@ import { lazy, StrictMode, Suspense, useEffect, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate } from 'react-router';
 import { queryClient } from './api';
+import { config } from './config';
 import { AssetPage, AssetsPage, AssetTagPage } from './pages/assets';
 import { AssetEditPage, AssetNewPage } from './pages/asset-form';
 import { ConsumablePage, ConsumablesPage } from './pages/consumables';
@@ -24,7 +25,7 @@ const AuditsPage = lazy(() => import('./pages/audits').then((m) => ({ default: m
 const AuditPage = lazy(() => import('./pages/audits').then((m) => ({ default: m.AuditPage })));
 const LabelsPage = lazy(() => import('./pages/labels').then((m) => ({ default: m.LabelsPage })));
 
-const publishableKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY as string | undefined;
+const publishableKey = config.clerkPublishableKey;
 
 /** Melengkapi terjemahan Clerk yang masih kosong, dan menyesuaikannya: akun di sini tanpa email. */
 const wrongLogin = 'Username atau kata sandi salah.';
@@ -161,7 +162,7 @@ createRoot(document.getElementById('root')!).render(
     ) : (
       <main className="p-8">
         <h1 className="text-xl font-semibold">Login belum dikonfigurasi</h1>
-        <p>Isi VITE_CLERK_PUBLISHABLE_KEY di .env, lalu jalankan ulang.</p>
+        <p>Isi CLERK_PUBLISHABLE_KEY di .env, lalu jalankan ulang.</p>
       </main>
     )}
   </StrictMode>,

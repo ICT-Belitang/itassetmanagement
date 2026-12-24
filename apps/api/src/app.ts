@@ -49,6 +49,19 @@ export async function buildApp({ env, db, onRoute, ...deps }: AppDeps) {
     return { ok: true };
   });
 
+  // Pengaturan untuk web, dibaca saat berjalan supaya satu image cocok di semua server.
+  // Hanya nilai yang memang publik.
+  const config = JSON.stringify({
+    clerkPublishableKey: env.CLERK_PUBLISHABLE_KEY,
+    publicUrl: env.PUBLIC_URL,
+  });
+  app.get('/config.js', (_req, reply) =>
+    reply
+      .header('cache-control', 'no-store')
+      .type('text/javascript; charset=utf-8')
+      .send(`window.__ITAM__ = ${config};\n`),
+  );
+
   if (!auth) app.log.warn('Kunci Clerk belum diisi: semua endpoint /api menjawab 503');
   await app.register((api) => apiRoutes(api, db, auth), { prefix: '/api' });
 

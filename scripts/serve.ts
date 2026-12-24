@@ -25,9 +25,9 @@ const lanAddress = () =>
     throw new Error('PC ini tidak tersambung ke jaringan');
   });
 
-const url = lan ? `http://${await lanAddress()}:${port}` : process.env.VITE_PUBLIC_URL;
+const url = lan ? `http://${await lanAddress()}:${port}` : process.env.PUBLIC_URL;
 if (!url?.startsWith(lan ? 'http://' : 'https://'))
-  throw new Error('Isi VITE_PUBLIC_URL di .env dengan alamat https aplikasi');
+  throw new Error('Isi PUBLIC_URL di .env dengan alamat https aplikasi');
 
 const build = spawnSync('pnpm build', { cwd: root, stdio: 'inherit', shell: true });
 if (build.status) process.exit(build.status);

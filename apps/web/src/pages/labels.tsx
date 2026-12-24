@@ -87,7 +87,7 @@ export function LabelsPage() {
             <Problem
               error={
                 new Error(
-                  `Alamat ini ${local ? 'hanya bisa dibuka di komputer ini' : 'hanya berlaku di WiFi ini dan bisa berubah'}. Isi VITE_PUBLIC_URL di .env dengan alamat server sebelum mencetak label yang akan ditempel.`,
+                  `Alamat ini ${local ? 'hanya bisa dibuka di komputer ini' : 'hanya berlaku di WiFi ini dan bisa berubah'}. Isi PUBLIC_URL di .env dengan alamat server sebelum mencetak label yang akan ditempel.`,
                 )
               }
             />

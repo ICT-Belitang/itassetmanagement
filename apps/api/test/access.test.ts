@@ -69,3 +69,27 @@ describe('pengguna', () => {
     expect(t.calls.roles).toEqual([['user_lain', null]]);
   });
 });
+
+describe('config.js', () => {
+  const load = async (extra: object) => {
+    const env = { NODE_ENV: 'test', ...extra } as Parameters<typeof buildApp>[0]['env'];
+    const app = await buildApp({ env, db: t.db, auth: null });
+    const res = await app.inject('/config.js');
+    await app.close();
+    return res;
+  };
+  it('memuat nilai publik saja', async () => {
+    const res = await load({
+      CLERK_PUBLISHABLE_KEY: 'pk_test_uji',
+      CLERK_SECRET_KEY: 'sk_test_rahasia',
+      PUBLIC_URL: 'https://aset.contoh.com',
+    });
+    expect(res.headers['content-type']).toContain('text/javascript');
+    expect(res.headers['cache-control']).toBe('no-store');
+    expect(res.body).toBe(
+      'window.__ITAM__ = {"clerkPublishableKey":"pk_test_uji","publicUrl":"https://aset.contoh.com"};\n',
+    );
+  });
+  it('tetap sah saat belum diisi', async () =>
+    expect((await load({})).body).toBe('window.__ITAM__ = {};\n'));
+});

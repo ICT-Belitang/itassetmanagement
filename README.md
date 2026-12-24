@@ -81,20 +81,11 @@ PC ini: data tidak disimpan di ponsel.
 
 ## Memasang di server
 
-1. Buat database PostgreSQL dan isi `DATABASE_URL`, lalu `pnpm db:migrate` dan `pnpm db:seed`.
-2. Di Clerk, buat instance production lalu cocokkan setelannya dengan development: username dan
-   kata sandi aktif, email dan Google mati, mode pendaftaran **Restricted**, dan klaim sesi `role`
-   di atas.
-3. Isi `.env`: `NODE_ENV=production`, kunci Clerk `pk_live_` dan `sk_live_`, `WEB_ORIGINS` dan
-   `VITE_PUBLIC_URL` dengan alamat https aplikasi.
-4. `pnpm build`, lalu `pnpm start`. Satu proses melayani web dan API di `API_PORT`. Letakkan di
-   belakang reverse proxy yang menangani https.
+Memakai Docker, dengan image yang dibuat GitHub Actions. Langkahnya di
+[deploy/README.md](deploy/README.md).
 
-Dua hal yang bergantung pada alamat:
-
-- Label QR memuat `VITE_PUBLIC_URL`. Isi dan build ulang **sebelum** mencetak label yang ditempel.
-- Browser ponsel hanya membuka kamera di alamat https. Tanpa itu, kode bisa diketik atau dibaca
-  dengan pemindai USB.
+Label QR memuat `PUBLIC_URL` (di server: `SITE_DOMAIN`). Pastikan alamatnya sudah final **sebelum**
+mencetak label yang akan ditempel.
 
 ## Mengembangkan
 
@@ -111,6 +102,7 @@ Tes memakai database `itam_test` yang dibuat ulang setiap kali, tidak menyentuh 
 | `apps/api`        | Fastify, Drizzle. Aturan bisnis di `src/routes`, tabel di `src/db` |
 | `apps/web`        | React. Halaman di `src/pages`, komponen bersama di `src/ui.tsx`    |
 | `packages/shared` | Validasi input, status, peran, dan format kode aset                |
+| `deploy`          | Berkas dan skrip untuk server                                      |
 
 Setelah mengubah `apps/api/src/db/schema.ts`, jalankan `pnpm db:generate` lalu `pnpm db:migrate`.
 Arah tampilan ada di [DESIGN.md](DESIGN.md).
