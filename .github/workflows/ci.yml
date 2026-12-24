@@ -134,7 +134,7 @@ jobs:
           get /a/LPT-0001 | grep -q '<div id="root">'
           get /manifest.webmanifest | grep -q '"standalone"'
           get /config.js | tee /dev/stderr | grep -q '"publicUrl":"https://aset.example.com"'
-          ! get /config.js | grep -q sk_test
+          if get /config.js | grep -q sk_test; then echo 'kunci rahasia bocor'; exit 1; fi
           docker compose exec -T app wget -S -qO- http://127.0.0.1:3000/api/assets 2>&1 | grep -q ' 401 '
           test "$(docker compose exec -T app id -u)" != 0
           test -z "$(docker compose ps --format '{{.Ports}}' | grep -- '->' || true)"
