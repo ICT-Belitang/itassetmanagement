@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Hanya paket ini yang boleh menjalankan skrip instalasi.
+onlyBuiltDependencies:
+  - esbuild
+
+overrides:
+  # drizzle-kit menarik esbuild lama lewat @esbuild-kit (GHSA-67mh-4wv8-2f99, hanya dev).
+  '@esbuild-kit/core-utils>esbuild': ^0.25.0

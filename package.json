@@ -1,0 +1,38 @@
+{
+  "name": "itam",
+  "private": true,
+  "description": "Manajemen aset IT: register aset, serah terima, perbaikan, lisensi, stok, dan stock opname",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel dev",
+    "build": "pnpm --filter @itam/web build",
+    "start": "pnpm --filter @itam/api start",
+    "lan": "node --env-file=.env scripts/lan.ts",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "pnpm -r --parallel typecheck",
+    "test": "vitest run",
+    "db:start": "node --env-file=.env scripts/local-db.ts start",
+    "db:stop": "node --env-file=.env scripts/local-db.ts stop",
+    "db:generate": "pnpm --filter @itam/api db:generate",
+    "db:migrate": "pnpm --filter @itam/api db:migrate",
+    "db:seed": "pnpm --filter @itam/api db:seed"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  }
+}
